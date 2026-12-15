@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Cabbage_Sliced
   m_EditorClassIdentifier: Assembly-CSharp::KitchenObjectSO
   _prefab: {fileID: 7695740066534282490, guid: ccb60306b97d0a4a384355d497a77aee, type: 3}
-  sprite: {fileID: 21300000, guid: bee24f07c57157e45a946eed3bfe8b84, type: 3}
+  _sprite: {fileID: 21300000, guid: bee24f07c57157e45a946eed3bfe8b84, type: 3}
   _objectName: Cabbage_Sliced

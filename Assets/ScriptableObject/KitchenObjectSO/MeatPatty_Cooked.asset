@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: MeatPatty_Cooked
   m_EditorClassIdentifier: Assembly-CSharp::KitchenObjectSO
   _prefab: {fileID: 836969771629086461, guid: a38d49dfd686bda58a7e3dd12ad5ef0d, type: 3}
-  sprite: {fileID: 21300000, guid: f1f50c7ef90b19741b26f2040806cf56, type: 3}
+  _sprite: {fileID: 21300000, guid: f1f50c7ef90b19741b26f2040806cf56, type: 3}
   _objectName: MeatPatty_Cooked

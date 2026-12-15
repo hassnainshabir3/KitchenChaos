@@ -5,7 +5,7 @@ public class KitchenObjectSO : ScriptableObject
 {
 
     public Transform _prefab;
-    public Sprite sprite;
+    public Sprite _sprite;
     public string _objectName;
 
     

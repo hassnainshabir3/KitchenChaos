@@ -149,8 +149,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.01, y: 1.01, z: 1.01}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 6250181558153847483}
   m_Father: {fileID: 6955829978769923754}
@@ -349,7 +349,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClearCounter
   counterTopPoint: {fileID: 8484855857548206861}
-  kitchenObjectSO: {fileID: 11400000, guid: f414b0e4385160141af390b377894b0e, type: 2}
 --- !u!4 &8484855857548206861 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5110726915566600973, guid: 6700ff7b97387dc0d99b36357d947089, type: 3}

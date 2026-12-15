@@ -1,3 +1,4 @@
+
 {
     "files.exclude": {
         "**/.DS_Store": true,
@@ -60,12 +61,30 @@
         "*.asset": "yaml",
         "*.meta": "yaml",
         "*.prefab": "yaml",
-        "*.unity": "yaml",
+        "*.unity": "yaml"
     },
     "explorer.fileNesting.enabled": true,
     "explorer.fileNesting.patterns": {
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "KitchenChaos.slnx"
+    "dotnet.defaultSolution": "KitchenChaos.slnx",
+    "files.watcherExclude": {
+        "**/Library/**": true,
+        "**/Temp/**": true,
+        "**/Obj/**": true,
+        "**/Logs/**": true,
+        "**/Build/**": true,
+        "**/Builds/**": true,
+        "**/UserSettings/**": true
+    },
+    "search.exclude": {
+        "**/Library/**": true,
+        "**/Temp/**": true,
+        "**/Obj/**": true,
+        "**/Logs/**": true,
+        "**/Build/**": true,
+        "**/Builds/**": true,
+        "**/UserSettings/**": true
+    }
 }

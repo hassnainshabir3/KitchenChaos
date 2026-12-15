@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3870218a09fd568396c9e7478769863, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KitchenObject
-  kitchenObjectSO: {fileID: 11400000, guid: 283004a482272207e848ed76299846d9, type: 2}
+  kitchenObjectSO: {fileID: 11400000, guid: 55f12c463e1736e57a64af74bc3573a6, type: 2}
 --- !u!1001 &5814763478238657665
 PrefabInstance:
   m_ObjectHideFlags: 0

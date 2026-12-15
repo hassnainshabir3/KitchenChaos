@@ -1,7 +1,12 @@
+using System;
 using UnityEngine;
 
 public class BaseCounter : MonoBehaviour, IKitchenObjectParent
 {
+
+
+    public static event EventHandler OnDropSomething;
+    public static void ResetStaticData() =>  OnDropSomething= null;
 
     [SerializeField] private Transform counterTopPoint;
 
@@ -29,6 +34,9 @@ public class BaseCounter : MonoBehaviour, IKitchenObjectParent
     public void SetKitchenObject(KitchenObject kitchenObject) // then set new counter
     {
         this.kitchenObject = kitchenObject;
+
+        if (kitchenObject != null)
+            OnDropSomething?.Invoke(this, EventArgs.Empty);
     }
     public KitchenObject GetKitchenObject()
     {

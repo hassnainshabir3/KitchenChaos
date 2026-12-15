@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices.WindowsRuntime;
 using System.Security.Cryptography;
 using JetBrains.Annotations;
 using Unity.Mathematics;
@@ -9,10 +10,12 @@ using UnityPipeline.System.Reflection.Metadata;
 
 public class Player : MonoBehaviour, IKitchenObjectParent
 {
+
+
     public static Player Instance { get; private set; }
 
 
-
+    public event EventHandler OnPickSomething;
     public event EventHandler<OnSelectedCounterChangedEventArgs> OnSelectedCounterChanged;
     public class OnSelectedCounterChangedEventArgs
     {
@@ -55,6 +58,9 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
     private void GameInputs_AlternateInteraction(object sender, EventArgs e)
     {
+
+        if (!KitchenGameManager.Instance.IsGamePlayingState()) return;
+
         if (selectedCounter != null)
         {
             selectedCounter.GetInteractAlternate(this);
@@ -63,6 +69,9 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
     private void GameInputs_Interaction(object sender, EventArgs e)
     {
+        if (!KitchenGameManager.Instance.IsGamePlayingState()) return;
+
+
         if (selectedCounter != null)
         {
             selectedCounter.GetInteract(this);
@@ -132,7 +141,7 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
             // move in X-Direction
             Vector3 moveDirX = new Vector3(moveDir.x, 0, 0).normalized;
-            canMove = moveDirX.x != 0 && !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHieght, playerRadius, moveDirX, moveDistance);
+            canMove = (moveDirX.x < -0.5 || moveDirX.x < +0.5) && !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHieght, playerRadius, moveDirX, moveDistance);
             if (canMove)
             {
                 // assign the X value
@@ -146,7 +155,7 @@ public class Player : MonoBehaviour, IKitchenObjectParent
 
                 // Atttempt Z-Direction
                 Vector3 moveDirZ = new Vector3(0, 0, moveDir.z).normalized;
-                canMove = moveDirZ.z != 0 && !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHieght, playerRadius, moveDirZ, moveDistance);
+                canMove = (moveDirX.z < -0.5 || moveDirX.z < +0.5) && !Physics.CapsuleCast(transform.position, transform.position + Vector3.up * playerHieght, playerRadius, moveDirZ, moveDistance);
                 if (canMove)
                 {
                     // assign the Z value
@@ -203,6 +212,8 @@ public class Player : MonoBehaviour, IKitchenObjectParent
     public void SetKitchenObject(KitchenObject kitchenObject) // then set new counter
     {
         this.kitchenObject = kitchenObject;
+        if (kitchenObject != null)
+            OnPickSomething?.Invoke(this, EventArgs.Empty);
     }
     public KitchenObject GetKitchenObject()
     {
